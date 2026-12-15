@@ -1,25 +1,26 @@
-type ProductTuple = [name: string, category: string, price: number, isAvailable: boolean, sales: number];
+type ProductTuple = [name: string, category: ProductsCategoryEnum, price: number, isAvailable: boolean, sales: number];
 
 let products: ProductTuple[] = [
-    ["Smartfon", "Elektronika", 3000, true, 11],
-    ["Laptop", "Elektronika", 6000, false, 15],
-    ["T-shirt", "Odzież", 50, true, 13],
-    ["Bluza", "Odzież", 150, false, 99],
-    ["Lodówka", "AGD", 2000, true, 22],
+    ["Smartfon", ProductsCategoryEnum.Elektronika, 3000, true, 11],
+    ["Laptop", ProductsCategoryEnum.Elektronika, 6000, false, 15],
+    ["T-shirt", ProductsCategoryEnum.Odzież, 50, true, 13],
+    ["Bluza", ProductsCategoryEnum.Odzież, 150, false, 99],
+    ["Lodówka", ProductsCategoryEnum.AGD, 2000, true, 22],
 ];
 
+const enum ProductsCategoryEnum { Elektronika = "Elektronika", Odzież = "Odzież", AGD = "AGD" }
 
 function filteredAvailableProducts(products: ProductTuple[]) {
     const filteredProducts = products.filter(prod => prod[3] === true)
     return filteredProducts;
 }
 
-function filteredCategoryProducts(products: ProductTuple[], category: string) {
+function filteredCategoryProducts(products: ProductTuple[], category: ProductsCategoryEnum) {
     const filteredProducts = products.filter(prod => prod[1] === category)
     return filteredProducts;
 }
 
-function avgProductPriceFromCat(products: ProductTuple[], category: string) {
+function avgProductPriceFromCat(products: ProductTuple[], category: ProductsCategoryEnum) {
     const categoryProducts = filteredCategoryProducts(products, category)
     const totalPrice = categoryProducts.reduce((sum, prod) => sum + prod[2], 0)
     if (categoryProducts.length === 0) {
@@ -30,7 +31,7 @@ function avgProductPriceFromCat(products: ProductTuple[], category: string) {
     }
 }
 
-function sortProducts(products: ProductTuple[], category: string, sortBy: string, direction: string) {
+function sortProducts(products: ProductTuple[], category: ProductsCategoryEnum, sortBy: string, direction: string) {
     const categoryProducts = filteredCategoryProducts(products, category);
     if (sortBy === "price") {
         if (direction === "asc") {
@@ -53,5 +54,5 @@ function sortProducts(products: ProductTuple[], category: string, sortBy: string
     }
 
     return categoryProducts
-
 }
+

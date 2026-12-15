@@ -1,10 +1,10 @@
 "use strict";
 let products = [
-    ["Smartfon", "Elektronika", 3000, true, 11],
-    ["Laptop", "Elektronika", 6000, false, 15],
-    ["T-shirt", "Odzież", 50, true, 13],
-    ["Bluza", "Odzież", 150, false, 99],
-    ["Lodówka", "AGD", 2000, true, 22],
+    ["Smartfon", "Elektronika" /* ProductsCategoryEnum.Elektronika */, 3000, true, 11],
+    ["Laptop", "Elektronika" /* ProductsCategoryEnum.Elektronika */, 6000, false, 15],
+    ["T-shirt", "Odzie\u017C" /* ProductsCategoryEnum.Odzież */, 50, true, 13],
+    ["Bluza", "Odzie\u017C" /* ProductsCategoryEnum.Odzież */, 150, false, 99],
+    ["Lodówka", "AGD" /* ProductsCategoryEnum.AGD */, 2000, true, 22],
 ];
 function filteredAvailableProducts(products) {
     const filteredProducts = products.filter(prod => prod[3] === true);
