@@ -8,6 +8,7 @@ let products: ProductTuple[] = [
     ["Lodówka", "AGD", 2000, true, 22],
 ];
 
+
 function filteredAvailableProducts(products: ProductTuple[]) {
     const filteredProducts = products.filter(prod => prod[3] === true)
     return filteredProducts;
