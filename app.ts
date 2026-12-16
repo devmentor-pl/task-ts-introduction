@@ -1,3 +1,6 @@
+
+const enum ProductsCategoryEnum { Elektronika = "Elektronika", Odzież = "Odzież", AGD = "AGD" }
+
 type ProductTuple = [name: string, category: ProductsCategoryEnum, price: number, isAvailable: boolean, sales: number];
 
 let products: ProductTuple[] = [
@@ -7,8 +10,6 @@ let products: ProductTuple[] = [
     ["Bluza", ProductsCategoryEnum.Odzież, 150, false, 99],
     ["Lodówka", ProductsCategoryEnum.AGD, 2000, true, 22],
 ];
-
-const enum ProductsCategoryEnum { Elektronika = "Elektronika", Odzież = "Odzież", AGD = "AGD" }
 
 function filteredAvailableProducts(products: ProductTuple[]) {
     const filteredProducts = products.filter(prod => prod[3] === true)
@@ -20,18 +21,18 @@ function filteredCategoryProducts(products: ProductTuple[], category: ProductsCa
     return filteredProducts;
 }
 
-function avgProductPriceFromCat(products: ProductTuple[], category: ProductsCategoryEnum) {
+function avgProductPriceFromCat(products: ProductTuple[], category: ProductsCategoryEnum): number | null {
     const categoryProducts = filteredCategoryProducts(products, category)
     const totalPrice = categoryProducts.reduce((sum, prod) => sum + prod[2], 0)
     if (categoryProducts.length === 0) {
-        return "Nie ma produktów w danej kategorii"
+        return null;
     } else {
         const averagePrice = totalPrice / categoryProducts.length
         return averagePrice
     }
 }
 
-function sortProducts(products: ProductTuple[], category: ProductsCategoryEnum, sortBy: string, direction: string) {
+function sortProducts(products: ProductTuple[], category: ProductsCategoryEnum, sortBy: "price" | "sales" | "name", direction: "asc" | "desc") {
     const categoryProducts = filteredCategoryProducts(products, category);
     if (sortBy === "price") {
         if (direction === "asc") {
